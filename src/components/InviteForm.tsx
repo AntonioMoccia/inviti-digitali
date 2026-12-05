@@ -1,17 +1,23 @@
 'use client';
 
 import { startTransition, useActionState, useState, type FormEvent } from 'react';
+import { EVENT_TYPES } from '@/lib/copy';
 import type { StoredInvite } from '@/lib/invites';
-import type { ThemeId } from '@/lib/types';
-import type { FormState } from './actions';
-import s from './admin.module.css';
+import type { EventType, ThemeId } from '@/lib/types';
+import { templates } from '@/themes/catalog';
+import s from './panel.module.css';
 
+export interface FormState { error?: string }
 type Action = (prev: FormState, formData: FormData) => Promise<FormState>;
 
-export default function InviteForm({ action, invite }: { action: Action; invite?: StoredInvite }) {
+interface Props { action: Action; invite?: StoredInvite; cancelHref: string; initialTheme?: ThemeId; initialType?: EventType }
+
+export default function InviteForm({ action, invite, cancelHref, initialTheme, initialType }: Props) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(action, {});
-  const [theme, setTheme] = useState<ThemeId>(invite?.theme ?? 'sipario');
+  const [theme, setTheme] = useState<ThemeId>(invite?.theme ?? initialTheme ?? 'sipario');
+  const [eventType, setEventType] = useState<EventType>(invite?.eventType ?? initialType ?? 'diciottesimo');
   const program = (invite?.program ?? []).map((p) => [p.time, p.title, p.icon].filter(Boolean).join(' | ')).join('\n');
+  const available = templates.filter((t) => t.eventTypes.includes(eventType));
 
   // Invio manuale: con action={...} React svuoterebbe i campi a ogni errore di validazione.
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -23,17 +29,32 @@ export default function InviteForm({ action, invite }: { action: Action; invite?
   return (
     <form onSubmit={onSubmit} className={s.form}>
       <div className={s.grid}>
-        <label className={s.field}>Tema
+        <label className={s.field}>Tipo di evento
+          <select
+            name="eventType" value={eventType}
+            onChange={(e) => {
+              const next = e.target.value as EventType;
+              setEventType(next);
+              if (!templates.find((t) => t.id === theme)?.eventTypes.includes(next)) setTheme('sipario');
+            }}
+          >
+            {EVENT_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+          </select>
+        </label>
+        <label className={s.field}>Modello
           <select name="theme" value={theme} onChange={(e) => setTheme(e.target.value as ThemeId)}>
-            <option value="sipario">Sipario di velluto</option>
-            <option value="busta">Busta con sigillo</option>
-            <option value="glitter">Busta glitter rosa</option>
+            {available.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
         </label>
         <label className={s.field}>Nome del festeggiato
           <input name="firstName" required maxLength={40} defaultValue={invite?.firstName} />
           <small>Solo il nome, senza cognome.</small>
         </label>
+        {eventType === 'compleanno' && (
+          <label className={s.field}>Anni che compie
+            <input name="age" type="number" min={1} max={119} defaultValue={invite?.age} />
+          </label>
+        )}
         <label className={s.field}>Data e ora della festa
           <input name="eventLocal" type="datetime-local" required defaultValue={invite?.eventLocal} />
         </label>
@@ -57,10 +78,6 @@ export default function InviteForm({ action, invite }: { action: Action; invite?
         <label className={s.field}>Dress code
           <input name="dressCode" maxLength={120} defaultValue={invite?.dressCode} />
         </label>
-        <label className={s.field}>Scadenza dell’invito
-          <input name="expiresAt" type="date" defaultValue={invite?.expiresAt} />
-          <small>Se vuoto: 3 giorni dopo la festa.</small>
-        </label>
       </div>
 
       {theme === 'busta' && (
@@ -72,7 +89,7 @@ export default function InviteForm({ action, invite }: { action: Action; invite?
 
       {theme === 'sipario' && (
         <fieldset className={s.group}>
-          <legend>Testi del tema sipario</legend>
+          <legend>Testi del modello Sipario</legend>
           <div className={s.grid}>
             <label className={s.field}>Titolo location, riga 1<input name="headline1" maxLength={40} defaultValue={invite?.locationHeadline?.[0]} /></label>
             <label className={s.field}>Titolo location, riga 2<input name="headline2" maxLength={40} defaultValue={invite?.locationHeadline?.[1]} /></label>
@@ -87,11 +104,17 @@ export default function InviteForm({ action, invite }: { action: Action; invite?
       )}
 
       <fieldset className={s.group}>
-        <legend>Password</legend>
-        <label className={s.field}>{invite?.passwordHash ? 'Nuova password' : 'Password della pagina'}
-          <input name="password" type="text" autoComplete="off" minLength={6} maxLength={100} />
-          <small>{invite?.passwordHash ? 'Questo invito ha già una password. Lascia vuoto per non cambiarla.' : 'Lascia vuoto per un invito senza password. Almeno 6 caratteri.'}</small>
-        </label>
+        <legend>Impostazioni</legend>
+        <div className={s.grid}>
+          <label className={s.field}>{invite?.passwordHash ? 'Nuova password della pagina' : 'Password della pagina'}
+            <input name="password" type="text" autoComplete="off" minLength={6} maxLength={100} />
+            <small>{invite?.passwordHash ? 'L’invito ha già una password. Lascia vuoto per non cambiarla.' : 'Lascia vuoto per un invito senza password. Almeno 6 caratteri.'}</small>
+          </label>
+          <label className={s.field}>Scadenza dell’invito
+            <input name="expiresAt" type="date" defaultValue={invite?.expiresAt} />
+            <small>Se vuoto: 3 giorni dopo la festa.</small>
+          </label>
+        </div>
         {invite?.passwordHash && (
           <label className={s.check}><input type="checkbox" name="removePassword" /> Togli la password</label>
         )}
@@ -100,7 +123,7 @@ export default function InviteForm({ action, invite }: { action: Action; invite?
       {state.error && <p role="alert" className={s.error}>{state.error}</p>}
       <div className={s.actions}>
         <button type="submit" disabled={pending} className={s.primary}>{pending ? 'Salvo…' : invite ? 'Salva le modifiche' : 'Crea l’invito'}</button>
-        <a href="/admin" className={s.secondary}>Annulla</a>
+        <a href={cancelHref} className={s.secondary}>Annulla</a>
       </div>
     </form>
   );

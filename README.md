@@ -34,17 +34,26 @@ Sono dati inventati: eliminali dal pannello prima di vendere.
 
 Il tema si sceglie con il campo `theme` dell'invito. La password funziona allo stesso modo con tutti.
 
-## Creare un invito
+## Come funziona per i clienti
 
-1. Entra in `/admin` con la password del pannello.
-2. "Nuovo invito": scegli il tema, compila i dati, e se vuoi scrivi una password per la pagina.
-3. Dopo il salvataggio compare il link `/i/<codice>` con il bottone "Copia il link": è quello da mandare al cliente.
+1. Il cliente si registra su `/registrati` (email, password, conferma di avere almeno 18 anni).
+2. Nella dashboard `/dashboard` sceglie "Nuovo invito": filtra i modelli per tipo di evento (diciottesimo, compleanno, laurea)
+   e per stile, poi inserisce i dati della festa e le impostazioni (password della pagina, scadenza).
+3. L'invito nasce come **bozza**: lo vede solo lui, in anteprima. Con "Chiedi la pubblicazione" passa **in attesa**.
+4. Tu lo attivi dal pannello `/admin` ("Pubblica"): solo allora il link `/i/<codice>` è pubblico.
 
-Dalla stessa pagina modifichi l'invito, cambi o togli la password, o lo elimini.
-Del link e della password della pagina si salva solo l'impronta: la password in chiaro non resta da nessuna parte,
-quindi annotala prima di salvare.
+Non ancora presenti: verifica dell'email, recupero della password e pagamento online. Finché mancano, la pubblicazione
+resta un passaggio manuale tuo, da fare dopo aver ricevuto il pagamento.
 
-L'invito smette di essere visibile 3 giorni dopo la festa, salvo una scadenza diversa indicata nel pannello.
+## Il pannello
+
+In `/admin` vedi tutti gli inviti con cliente e stato, li pubblichi o li sospendi, li modifichi, e puoi crearne di tuoi
+(pubblicati subito). Della password di una pagina si salva solo l'impronta: annotala prima di salvare.
+
+### Aggiungere un modello al catalogo
+
+Crea il tema in `src/themes/<nome>/`, aggiungi l'id a `ThemeId`, registralo in `src/themes/index.ts` e descrivilo in
+`src/themes/catalog.ts` con tipi di evento ed etichette di stile. I testi che cambiano con il tipo di evento stanno in `src/lib/copy.ts`.
 
 ### Cambiare la password del pannello
 
@@ -85,6 +94,8 @@ Il piano Hobby di Vercel è riservato all'uso non commerciale: quando vendi serv
 | Scadenza automatica | `src/lib/invites.ts` |
 | Nessun cookie di tracciamento, font serviti dal sito stesso | `src/app/layout.tsx` |
 | Pannello protetto da password, sessione di 12 ore, ogni azione ricontrolla l'accesso | `src/app/admin/actions.ts` |
+| Account clienti: password salvate come impronta scrypt, sessioni di 30 giorni di cui si salva solo l'impronta | `src/lib/users.ts` |
+| Ogni cliente vede e modifica solo i propri inviti; bozze invisibili agli altri | `src/app/dashboard/actions.ts`, `src/app/i/[slug]/page.tsx` |
 
 Limiti da conoscere:
 
@@ -96,18 +107,14 @@ Limiti da conoscere:
 - Non c'è una Content-Security-Policy restrittiva: da aggiungere se in futuro carichi script di terzi.
 - La pagina `/privacy` è una bozza con parti da compilare: falla rivedere a un legale.
 
-## Aggiungere un tema
-
-1. Crea `src/themes/<nome>/` con il componente e il suo CSS, sul modello di `sipario`.
-2. Aggiungi l'id a `ThemeId` in `src/lib/types.ts`.
-3. Registralo in `src/themes/index.ts`.
-
 ## Struttura
 
 ```
 db/                 schema del database e inviti dimostrativi
 src/app/i/[slug]/   pagina dell'invito, verifica password, anteprima del link
-src/app/admin/      pannello: accesso, elenco, creazione, modifica, eliminazione
+src/app/admin/      pannello: accesso, elenco, pubblicazione, modifica, eliminazione
+src/app/dashboard/  area clienti: i miei inviti, catalogo dei modelli, modifica
+src/app/registrati, src/app/accedi   account dei clienti
 src/components/     schermata della password, invito scaduto
 src/lib/            database, inviti, date, password e cookie, freno ai tentativi
 src/themes/         un tema per cartella, logica di conferma in comune

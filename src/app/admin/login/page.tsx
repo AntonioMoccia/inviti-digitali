@@ -1,8 +1,9 @@
 'use client';
 
 import { useActionState } from 'react';
-import { login, type FormState } from '../actions';
-import s from '../admin.module.css';
+import type { FormState } from '@/components/InviteForm';
+import { login } from '../actions';
+import s from '@/components/panel.module.css';
 
 export default function AdminLogin() {
   const [state, action, pending] = useActionState<FormState, FormData>(login, {});

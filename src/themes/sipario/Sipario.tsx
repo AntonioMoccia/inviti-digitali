@@ -56,7 +56,7 @@ export default function Sipario({ invite }: { invite: PublicInvite }) {
     <main className={s.page}>
       <section className={s.hero}>
         <div className={s.heroText}>
-          <span className={s.kicker}>I diciott’anni di</span>
+          <span className={s.kicker}>{r.copy.kicker}</span>
           <div className={s.clip}><h1 className={`${s.name} ${open ? s.nameIn : ''}`}>{invite.firstName}</h1></div>
           <span className={s.heroDate}>{when.long}</span>
           <span className={`${s.kicker} ${s.scroll}`}>Scorri</span>

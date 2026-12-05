@@ -37,13 +37,13 @@ export default function Glitter({ invite }: { invite: PublicInvite }) {
               <path d="M0 220 L160 96 L320 220" fill="none" stroke="rgba(122,59,76,.25)" strokeWidth="1.5" />
               <path className={s.flap} d="M0 0 L320 0 L160 128 Z" fill="url(#glitter-trama)" stroke="rgba(255,255,255,.7)" strokeWidth="1.5" />
             </svg>
-            <span className={s.seal}>18</span>
+            <span className={s.seal}>{r.copy.mark}</span>
           </button>
         </div>
 
         {open && (
           <div className={s.opened}>
-            <span className={s.big}>18</span>
+            <span className={s.big}>{r.copy.mark}</span>
             <h1 className={s.name}>{invite.firstName}</h1>
             <p className={s.when}>Ti aspetto<br /><strong>{when.weekday} {when.short} {when.year}</strong><br />alle ore {when.time}</p>
             <div className={s.stamps}>

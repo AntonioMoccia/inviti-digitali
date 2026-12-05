@@ -1,4 +1,7 @@
 export type ThemeId = 'sipario' | 'busta' | 'glitter';
+export type EventType = 'diciottesimo' | 'compleanno' | 'laurea';
+/** draft = bozza; pending = in attesa di attivazione; published = link pubblico attivo. */
+export type InviteStatus = 'draft' | 'pending' | 'published';
 
 export type ProgramIcon = 'brindisi' | 'cena' | 'torta' | 'ballo';
 
@@ -9,12 +12,15 @@ export interface ProgramItem {
 }
 
 export interface Invite {
-  /** Parte finale dell'indirizzo: casuale, non indovinabile (la genera il pannello). */
+  /** Parte finale dell'indirizzo: casuale, non indovinabile. */
   slug: string;
   theme: ThemeId;
+  eventType: EventType;
+  /** Solo per i compleanni: gli anni che si compiono. */
+  age?: number;
   /** Solo il nome di battesimo: niente cognomi sulla pagina. */
   firstName: string;
-  /** Data e ora della festa in formato ISO con fuso orario, es. 2027-04-10T21:30:00+02:00 */
+  /** Data e ora della festa in formato ISO. */
   date: string;
   venue: { name: string; address: string; mapsQuery: string };
   dressCode?: string;
@@ -28,9 +34,9 @@ export interface Invite {
   program?: ProgramItem[];
   /** Solo tema sipario: frase finale in due righe. */
   closingLine?: [string, string];
-  /** Solo tema busta: colore della busta, es. '#5E1626' (bordeaux), '#55602F' (oliva), '#1F2E4D' (blu notte). */
+  /** Solo tema busta: colore della busta, es. '#5E1626'. */
   accent?: string;
-  /** Se presente, la pagina chiede la password. Si genera con: npm run hash -- "la-password" */
+  /** Se presente, la pagina chiede la password. */
   passwordHash?: string;
   /** Giorno dopo il quale l'invito non è più visibile. Se manca: 3 giorni dopo la festa. */
   expiresAt?: string;

@@ -3,7 +3,7 @@ import { requireAdminPage } from '@/lib/admin';
 import { eventParts } from '@/lib/format';
 import { isExpired, listInvites } from '@/lib/invites';
 import { logout } from './actions';
-import s from './admin.module.css';
+import s from '@/components/panel.module.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Pannello inviti', robots: { index: false, follow: false } };
@@ -26,7 +26,7 @@ export default async function AdminHome() {
         ) : (
           <div className={s.tableWrap}>
             <table className={s.table}>
-              <thead><tr><th>Festeggiato</th><th>Festa</th><th>Tema</th><th>Password</th><th>Stato</th><th>Indirizzo</th></tr></thead>
+              <thead><tr><th>Festeggiato</th><th>Festa</th><th>Modello</th><th>Cliente</th><th>Stato</th><th>Indirizzo</th></tr></thead>
               <tbody>
                 {invites.map((i) => {
                   const when = eventParts(i.date);
@@ -35,8 +35,8 @@ export default async function AdminHome() {
                       <td><Link href={`/admin/${i.slug}`}>{i.firstName}</Link></td>
                       <td>{when.day} {when.monthName} {when.year}, {when.time}</td>
                       <td><span className={s.tag}>{i.theme}</span></td>
-                      <td>{i.passwordHash ? 'Sì' : 'No'}</td>
-                      <td>{isExpired(i) ? <span className={`${s.tag} ${s.tagOff}`}>Scaduto</span> : <span className={s.tag}>Attivo</span>}</td>
+                      <td>{i.ownerEmail ?? 'creato da te'}</td>
+                      <td>{isExpired(i) ? <span className={`${s.tag} ${s.tagOff}`}>Scaduto</span> : i.status === 'published' ? <span className={s.tag}>Pubblicato</span> : i.status === 'pending' ? <span className={`${s.tag} ${s.tagWait}`}>Da attivare</span> : <span className={s.tag}>Bozza</span>}</td>
                       <td><a href={`/i/${i.slug}`} target="_blank" rel="noopener noreferrer">/i/{i.slug}</a></td>
                     </tr>
                   );

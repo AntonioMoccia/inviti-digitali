@@ -27,9 +27,9 @@ export default function Busta({ invite }: { invite: PublicInvite }) {
             <div className={`${s.card} ${open ? s.cardIn : ''}`}>
               <span className={s.caps}>Save the date</span>
               <span className={s.cardName}>{invite.firstName}</span>
-              <span className={s.caps}>compie 18 anni</span>
+              <span className={s.caps}>{r.copy.cardLine}</span>
             </div>
-            <div className={`${s.oval} ${open ? s.ovalIn : ''}`}><span>18</span></div>
+            <div className={`${s.oval} ${open ? s.ovalIn : ''}`}><span>{r.copy.mark}</span></div>
             <div className={`${s.badge} ${open ? s.badgeIn : ''}`}>
               <svg aria-hidden="true" width="150" height="104" viewBox="0 0 150 104">
                 <ellipse cx="75" cy="52" rx="62" ry="40" fill="var(--accent)" stroke="var(--accent)" strokeWidth="20" strokeDasharray="0 21" strokeLinecap="round" />
@@ -62,7 +62,7 @@ export default function Busta({ invite }: { invite: PublicInvite }) {
             <h1 className={s.fromName}>{invite.firstName}</h1>
           </div>
           <button type="button" className={s.seal} aria-label="Apri l'invito" onClick={() => setOpen(true)} tabIndex={open ? -1 : 0}>
-            <span>18</span>
+            <span>{r.copy.mark}</span>
           </button>
           <p className={s.tapHint}>Tocca il sigillo per aprire</p>
         </div>
@@ -75,7 +75,7 @@ export default function Busta({ invite }: { invite: PublicInvite }) {
 
       <section className={s.intro}>
         <span className={s.caps}>Il momento è arrivato</span>
-        <p className={s.script}>Divento maggiorenne</p>
+        <p className={s.script}>{r.copy.scriptLine}</p>
         <div aria-hidden="true" className={s.rule} />
         <span className={s.caps}>Festeggia con me a</span>
         <p className={s.venue}>{invite.venue.name}<br /><em>{invite.venue.address}</em></p>

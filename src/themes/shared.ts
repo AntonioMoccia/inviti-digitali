@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { eventCopy } from '@/lib/copy';
 import { eventParts } from '@/lib/format';
 import type { PublicInvite } from '@/lib/types';
 
@@ -35,16 +36,17 @@ export function useRsvp(invite: PublicInvite) {
   const [error, setError] = useState(false);
 
   const when = useMemo(() => eventParts(invite.date), [invite.date]);
+  const copy = eventCopy(invite);
   const trimmed = name.trim();
   const valid = trimmed.length > 0 && choice !== '';
   const message =
     (choice === 'si'
-      ? `Ciao ${invite.firstName}! Sono ${trimmed} e confermo: al tuo diciottesimo del ${when.short} ci sarò. Persone in tutto: ${guests}.`
-      : `Ciao ${invite.firstName}! Sono ${trimmed}. Purtroppo al tuo diciottesimo del ${when.short} non potrò esserci.`) +
+      ? `Ciao ${invite.firstName}! Sono ${trimmed} e confermo: ${copy.waEvent} del ${when.short} ci sarò. Persone in tutto: ${guests}.`
+      : `Ciao ${invite.firstName}! Sono ${trimmed}. Purtroppo ${copy.waEvent} del ${when.short} non potrò esserci.`) +
     (note.trim() ? ` Note: ${note.trim()}` : '');
 
   return {
-    when,
+    when, copy,
     name, choice, guests, note, sent, error,
     firstWord: trimmed.split(' ')[0],
     waLink: `https://wa.me/${invite.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`,

@@ -1,8 +1,8 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import type { FormState } from './actions';
-import s from './admin.module.css';
+import type { FormState } from '@/components/InviteForm';
+import s from '@/components/panel.module.css';
 
 export function CopyLink({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);

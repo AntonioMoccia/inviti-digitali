@@ -12,7 +12,7 @@ export interface UnlockState {
 
 export async function unlock(slug: string, _prev: UnlockState, formData: FormData): Promise<UnlockState> {
   const invite = await getInvite(slug);
-  if (!invite || !invite.passwordHash || isExpired(invite)) return { error: 'Questo invito non è disponibile.' };
+  if (!invite || invite.status !== 'published' || !invite.passwordHash || isExpired(invite)) return { error: 'Questo invito non è disponibile.' };
 
   const h = await headers();
   const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'sconosciuto';

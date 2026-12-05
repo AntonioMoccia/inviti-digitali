@@ -33,3 +33,17 @@
 .loginWrap { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #f6f4f1; color: #24201d; font-family: 'DM Sans', system-ui, sans-serif; }
 .loginCard { width: 100%; max-width: 360px; display: grid; gap: 16px; background: #fff; border: 1px solid #e2dcd6; border-radius: 16px; padding: 28px 24px; }
 .dangerZone { margin-top: 28px; }
+.tagWait { background: #fbe9c8; color: #7a4d00; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.card { display: grid; gap: 10px; align-content: start; background: #fff; border: 1px solid #e2dcd6; border-radius: 14px; padding: 12px; text-decoration: none; color: inherit; }
+.card img { width: 100%; aspect-ratio: 390 / 560; object-fit: cover; object-position: top; border-radius: 8px; display: block; }
+.card h3 { margin: 0; font-size: 18px; }
+.card p { margin: 0; font-size: 14px; line-height: 1.4; color: #6b625b; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip, .chipOn { min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
+.chip { border: 1px solid #b9aea5; background: #fff; color: #24201d; }
+.chipOn { border: 1px solid #3b2a24; background: #3b2a24; color: #fff; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sub { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.lead { margin: 0 0 22px; font-size: 16px; line-height: 1.5; color: #4b433d; }
+.note { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: #fbe9c8; color: #5c3a00; font-size: 15px; line-height: 1.45; }
