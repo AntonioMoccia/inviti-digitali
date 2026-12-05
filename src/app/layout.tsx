@@ -9,8 +9,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: 'Inviti digitali',
-  description: 'Inviti digitali per feste di diciotto anni.',
+  title: { default: 'Inviti Digitali', template: '%s · Inviti Digitali' },
+  description: 'Inviti digitali per diciottesimi, compleanni e lauree, da mandare con un link su WhatsApp.',
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#3b2a24' };

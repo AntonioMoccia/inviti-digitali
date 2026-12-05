@@ -11,7 +11,7 @@ export default async function Home() {
     <div className={s.shell}>
       <div className={s.inner}>
         <header className={s.top}>
-          <strong style={{ fontSize: 18 }}>[NOME DEL SERVIZIO]</strong>
+          <strong style={{ fontSize: 18 }}>Inviti Digitali</strong>
           <div className={s.actions}>
             {user
               ? <Link href="/dashboard" className={s.primary}>I miei inviti</Link>
