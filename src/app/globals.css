@@ -1,0 +1,7 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #2a1e1a; color: #f3e7da; font-family: 'DM Sans', system-ui, sans-serif; }
+:focus-visible { outline: 2px solid #f3dfa6; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,35 @@
+.shell { min-height: 100svh; background: #f6f4f1; color: #24201d; font-family: 'DM Sans', system-ui, sans-serif; }
+.inner { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 400; font-size: 34px; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.primary, .secondary, .danger { min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
+.primary { border: 1px solid #3b2a24; background: #3b2a24; color: #fff; }
+.secondary { border: 1px solid #b9aea5; background: #fff; color: #24201d; }
+.danger { border: 1px solid #a3261e; background: #fff; color: #a3261e; }
+.primary:disabled { opacity: 0.6; cursor: default; }
+.tableWrap { overflow-x: auto; background: #fff; border: 1px solid #e2dcd6; border-radius: 14px; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th, .table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #eee8e2; white-space: nowrap; }
+.table th { font-size: 13px; color: #6b625b; font-weight: 500; }
+.table tr:last-child td { border-bottom: none; }
+.table a { color: #3b2a24; font-weight: 700; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #efe9e3; font-size: 13px; }
+.tagOff { background: #f6dede; color: #8a1f18; }
+.empty { padding: 40px 20px; text-align: center; color: #6b625b; }
+.form { display: grid; gap: 18px; background: #fff; border: 1px solid #e2dcd6; border-radius: 14px; padding: 24px 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.field { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.field input, .field select, .field textarea { min-height: 44px; padding: 8px 12px; border: 1px solid #b9aea5; border-radius: 10px; background: #fff; color: #24201d; font: inherit; font-size: 16px; font-weight: 400; }
+.field small { font-weight: 400; color: #6b625b; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.check input { width: 20px; height: 20px; }
+.group { margin: 0; padding: 16px; border: 1px solid #e2dcd6; border-radius: 12px; display: grid; gap: 16px; }
+.group legend { padding: 0 6px; font-weight: 700; font-size: 15px; }
+.error { margin: 0; padding: 10px 14px; border-radius: 10px; background: #f6dede; color: #8a1f18; font-size: 15px; }
+.ok { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: #e2f0e4; color: #1d5a2b; font-size: 15px; }
+.linkBox { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; padding: 14px; background: #fff; border: 1px solid #e2dcd6; border-radius: 14px; }
+.linkBox code { flex: 1 1 240px; font-size: 15px; overflow-wrap: anywhere; }
+.loginWrap { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #f6f4f1; color: #24201d; font-family: 'DM Sans', system-ui, sans-serif; }
+.loginCard { width: 100%; max-width: 360px; display: grid; gap: 16px; background: #fff; border: 1px solid #e2dcd6; border-radius: 16px; padding: 28px 24px; }
+.dangerZone { margin-top: 28px; }
